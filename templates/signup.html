@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Account</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .signup-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #f9f9f9;
+        }
+        .signup-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 5px rgba(76, 175, 80, 0.3);
+        }
+        .form-group select {
+            cursor: pointer;
+            background-color: white;
+        }
+        .role-selection {
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .role-selection p {
+            margin: 0 0 10px 0;
+            color: #555;
+            font-size: 13px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        button:active {
+            background-color: #3d8b40;
+        }
+        .error-message {
+            background-color: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c62828;
+        }
+        .success-message {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4CAF50;
+        }
+        .password-requirements {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196F3;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+        .password-requirements li {
+            margin: 5px 0;
+        }
+        .back-to-login {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+        .back-to-login p {
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .back-to-login a {
+            display: inline-block;
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 16px;
+            border: 2px solid #4CAF50;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .back-to-login a:hover {
+            background-color: #4CAF50;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="signup-container">
+    <h2>📝 Create Account</h2>
+
+    {% if error %}
+        <div class="error-message">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+        <div class="success-message">{{ success }}</div>
+        <div class="back-to-login">
+            <a href="/">Go to Login</a>
+        </div>
+    {% else %}
+
+        <form method="post">
+            <div class="role-selection">
+                <p><strong>Step 1: Select Your Role</strong></p>
+                <p>Choose whether you're a Teacher or Student</p>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Select Role *</label>
+                <select id="role" name="role" required>
+                    <option value="">-- Choose a role --</option>
+                    <option value="teacher">👨‍🏫 Teacher</option>
+                    <option value="student">👨‍🎓 Student</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="username">Username *</label>
+                <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <input type="password" id="password" name="password" placeholder="Enter a strong password" required>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password *</label>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+            </div>
+
+            <div class="password-requirements">
+                <strong>Password Requirements:</strong>
+                <ul style="margin: 8px 0 0 0; padding-left: 20px;">
+                    <li>At least 6 characters long</li>
+                    <li>Must match the password above</li>
+                </ul>
+            </div>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="back-to-login">
+            <p>Already have an account?</p>
+            <a href="/">Sign In</a>
+        </div>
+
+    {% endif %}
+</div>
+</body>
+</html>

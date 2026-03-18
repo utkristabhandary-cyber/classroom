@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Study Materials</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Study Materials</h2>
+
+    {% if not view %}
+    <form method="post">
+        <input type="text" name="title" placeholder="Material Title" required>
+        <textarea name="description" placeholder="Material Description" required></textarea>
+
+        <button type="submit">Post Material</button>
+    </form>
+    {% endif %}
+
+    {% if data %}
+        {% for m in data %}
+        <p>
+            <strong>{{ m[1] }}</strong><br>
+            {{ m[2] }}
+        </p>
+        {% endfor %}
+    {% endif %}
+
+    <a href="/logout">⬅ Back</a>
+</div>
+</body>
+</html>

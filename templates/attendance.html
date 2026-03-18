@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Attendance</h2>
+
+    {% if not view %}
+    <form method="post">
+        <input type="text" name="name" placeholder="Student Name" required>
+        <input type="date" name="date" required>
+
+        <select name="status">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+        </select>
+
+        <button type="submit">Save Attendance</button>
+    </form>
+    {% endif %}
+
+    {% if data %}
+    <ul>
+        {% for a in data %}
+        <li>
+            <strong>{{ a[1] }}</strong><br>
+            Date: {{ a[2] }}<br>
+            Status: {{ a[3] }}
+        </li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+
+    <a href="/logout">⬅ Back</a>
+</div>
+</body>
+</html>
